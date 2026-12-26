@@ -1,0 +1,7 @@
+red='{{ color1 }}'
+green='{{ color2 }}'
+blue='{{ color4 }}'
+yellow='{{ color3 }}'
+gray='{{ color8 }}'
+foreground='{{ foreground }}'
+background='{{ background }}'

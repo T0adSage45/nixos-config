@@ -1,0 +1,1 @@
+--color=fg:{{ foreground }},bg:-1,bg+:{{ background | lighten(0.08) }},fg+:{{ foreground }},hl:{{ color3 }},hl+:{{ color2 }},info:{{ color8 }},marker:{{ color3 }},prompt:{{ color1 }},spinner:{{ color4 }},pointer:{{ color3 }},header:{{ color4 }},border:{{ color8 }},label:{{ foreground }},query:{{ foreground }}

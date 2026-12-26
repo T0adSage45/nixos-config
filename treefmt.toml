@@ -1,0 +1,28 @@
+# Exclude files or directories matching the specified globs
+excludes = [
+    "LICENSE",
+    "*.png",
+    "*.jpg",
+    "*.md",
+    "*.lock",
+    "*.zip",
+    "*.css",
+    "*.json",
+    "*.zsh",
+    "*/packages/*",
+    "*/home/default.nix",
+    "treefmt.toml",
+]
+
+[formatter.nix]
+command = "nixfmt"
+options = [ "-sv", "-w" ,"80" ]
+includes = [ "*.nix" ]
+excludes = [ ]
+
+[formatter.sh]
+command = "shfmt"
+options = [ "-l", "-w", "-ci", "-sr", "-i", "4" ]
+includes = [ "*.sh" ]
+excludes = []
+

@@ -1,6 +1,4 @@
-{
-  ...
-}:
+{ ... }:
 {
   programs.zsh = {
     initContent = ''

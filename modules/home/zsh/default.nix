@@ -6,4 +6,3 @@
     ./zsh_keybinds.nix
   ];
 }
-

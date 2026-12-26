@@ -1,0 +1,18 @@
+backend = "fastresize"
+color_space = "lab"
+palette = "dark16"
+
+[templates]
+hyprland = { template = "hyprland.conf", target = "~/.cache/wallust/hyprland.conf" }
+hyprlock = { template = "hyprlock-colors.conf", target = "~/.cache/wallust/hyprlock-colors.conf" }
+kitty = { template = "kitty.conf", target = "~/.cache/wallust/kitty.conf" }
+alacritty = { template = "alacritty.toml", target = "~/.cache/wallust/alacritty.toml" }
+fzf = { template = "fzf.opts", target = "~/.cache/wallust/fzf.opts" }
+colors_sh = { template = "colors.sh", target = "~/.cache/wallust/colors.sh" }
+tmux = { template = "tmux.conf", target = "~/.cache/wallust/tmux.conf" }
+waybar = { template = "waybar.css", target = "~/.config/waybar/colors.css" }
+rofi = { template = "rofi.rasi", target = "~/.config/rofi/theme.rasi" }
+swaync = { template = "swaync.css", target = "~/.config/swaync/colors.css" }
+micro = { template = "micro.micro", target = "~/.config/micro/colorschemes/wallust.micro" }
+btop = { template = "btop.theme", target = "~/.config/btop/themes/wallust.theme" }
+cava = { template = "cava.config", target = "~/.config/cava/config" }

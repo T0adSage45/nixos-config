@@ -1,26 +1,6 @@
-{ host, config, ... }:
-let
-  custom = {
-    font = "Maple Mono";
-    font_size = "10px";
-    font_weight = "bold";
-    text_color = "#${config.colorScheme.palette.base05}";
-    background_0 = "#${config.colorScheme.palette.base00}";
-    background_1 = "#${config.colorScheme.palette.base01}";
-    border_color = "#${config.colorScheme.palette.base0A}";
-    red = "#${config.colorScheme.palette.base08}";
-    green = "#${config.colorScheme.palette.base0B}";
-    yellow = "#${config.colorScheme.palette.base0A}";
-    blue = "#${config.colorScheme.palette.base0D}";
-    magenta = "#${config.colorScheme.palette.base0E}";
-    cyan = "#${config.colorScheme.palette.base0C}";
-    orange = "#${config.colorScheme.palette.base0F}";
-    indicator_height = "2px";
-    opacity = "7.8";
-  };
-in
+{ ... }:
 {
-  programs.waybar.settings.mainBar = with custom; {
+  programs.waybar.settings.mainBar = {
     position = "top";
     layer = "top";
     height = 5;
@@ -37,7 +17,7 @@ in
     modules-right = [
       "cpu"
       "memory"
-      (if (host == "desktop") then "disk" else "")
+      "disk"
       "pulseaudio"
       "network"
       "battery"
@@ -47,7 +27,7 @@ in
     clock = {
       calendar = {
         format = {
-          today = "<span color='#98971A'><b>{}</b></span>";
+          today = "<b>{}</b>";
         };
       };
       format = "  {:%H:%M}";
@@ -65,27 +45,27 @@ in
       };
     };
     cpu = {
-      format = "<span foreground='${green}'> </span> {usage}%";
-      format-alt = "<span foreground='${green}'> </span> {avg_frequency} GHz";
+      format = "  {usage}%";
+      format-alt = "  {avg_frequency} GHz";
       interval = 2;
-      on-click-right = "hyprctl dispatch exec '[float; center; size 950 650] kitty --override font_size=14 --title float_kitty btop'";
+      on-click-right = "hyprctl dispatch exec '[float; center; size 950 650] kitty --override font_size=9 --title float_kitty btop'";
     };
     memory = {
-      format = "<span foreground='${cyan}'>󰟜 </span>{}%";
-      format-alt = "<span foreground='${cyan}'>󰟜 </span>{used} GiB"; # 
+      format = "󰟜 {}%";
+      format-alt = "󰟜 {used} GiB"; # 
       interval = 2;
-      on-click-right = "hyprctl dispatch exec '[float; center; size 950 650] kitty --override font_size=14 --title float_kitty btop'";
+      on-click-right = "hyprctl dispatch exec '[float; center; size 950 650] kitty --override font_size=9 --title float_kitty btop'";
     };
     disk = {
       # path = "/";
-      format = "<span foreground='${orange}'>󰋊 </span>{percentage_used}%";
+      format = "󰋊 {percentage_used}%";
       interval = 60;
-      on-click-right = "hyprctl dispatch exec '[float; center; size 950 650] kitty --override font_size=14 --title float_kitty btop'";
+      on-click-right = "hyprctl dispatch exec '[float; center; size 950 650] kitty --override font_size=9 --title float_kitty btop'";
     };
     network = {
-      format-wifi = "<span foreground='${magenta}'> </span> {signalStrength}%";
-      format-ethernet = "<span foreground='${magenta}'>󰀂 </span>";
-      format-disconnected = "<span foreground='${magenta}'>󰖪 </span>";
+      format-wifi = "  {signalStrength}%";
+      format-ethernet = "󰀂 ";
+      format-disconnected = "󰖪 ";
     };
     tray = {
       icon-size = 15;
@@ -93,15 +73,15 @@ in
     };
     pulseaudio = {
       format = "{icon} {volume}%";
-      format-muted = "<span foreground='${blue}'> </span> {volume}%";
+      format-muted = "  {volume}%";
       format-icons = {
-        default = [ "<span foreground='${blue}'> </span>" ];
+        default = [ " " ];
       };
       scroll-step = 2;
       on-click = "pamixer -t";
     };
     battery = {
-      format = "<span foreground='${yellow}'>{icon}</span> {capacity}%";
+      format = "{icon} {capacity}%";
       format-icons = [
         " "
         " "
@@ -109,9 +89,9 @@ in
         " "
         " "
       ];
-      format-charging = "<span foreground='${yellow}'> </span>{capacity}%";
-      format-full = "<span foreground='${yellow}'> </span>{capacity}%";
-      format-warning = "<span foreground='${yellow}'> </span>{capacity}%";
+      format-charging = " {capacity}%";
+      format-full = " {capacity}%";
+      format-warning = " {capacity}%";
       interval = 5;
       states = {
         warning = 20;
@@ -121,7 +101,7 @@ in
       tooltip-format = "{time}";
     };
     "hyprland/language" = {
-      format = "<span foreground='#FABD2F'> </span> {}";
+      format = "  {}";
       format-en = "US";
     };
     "custom/launcher" = {
@@ -133,16 +113,16 @@ in
     };
     "custom/notification" = {
       tooltip = false;
-      format = "{icon} ";
+      format = "{icon}";
       format-icons = {
-        notification = "<span foreground='red'><sup></sup></span>  <span foreground='${red}'></span>";
-        none = "  <span foreground='${red}'></span>";
-        dnd-notification = "<span foreground='red'><sup></sup></span>  <span foreground='${red}'></span>";
-        dnd-none = "  <span foreground='${red}'></span>";
-        inhibited-notification = "<span foreground='red'><sup></sup></span>  <span foreground='${red}'></span>";
-        inhibited-none = "  <span foreground='${red}'></span>";
-        dnd-inhibited-notification = "<span foreground='red'><sup></sup></span>  <span foreground='${red}'></span>";
-        dnd-inhibited-none = "  <span foreground='${red}'></span>";
+        notification = "  ";
+        none = "  ";
+        dnd-notification = "  ";
+        dnd-none = "  ";
+        inhibited-notification = "  ";
+        inhibited-none = "  ";
+        dnd-inhibited-notification = "  ";
+        dnd-inhibited-none = "  ";
       };
       return-type = "json";
       exec-if = "which swaync-client";

@@ -1,20 +1,20 @@
-{
-  ...
-}:
+{ ... }:
 {
   programs.zsh = {
     shellAliases = {
       # Utils
       c = "clear";
-      n = "nvim";
+      dvim = "NVIM_APPNAME=dvim nvim";
       cd = "z";
       tt = "gtrash put";
       cat = "bat";
       nano = "micro";
+      ta = "tmux attach";
+      tks = "tmux kill-server";
+      tkw = "tmux kill-window";
       code = "code";
       diff = "delta --diff-so-fancy --side-by-side";
       less = "bat";
-      y = "yazi";
       py = "python";
       ipy = "ipython";
       icat = "kitten icat";
@@ -22,7 +22,6 @@
       pdf = "tdf";
       open = "xdg-open";
       space = "ncdu";
-      man = "BAT_THEME='default' batman";
 
       l = "eza --icons  -a --group-directories-first -1"; # EZA_ICON_SPACING=2
       ll = "eza --icons  -a --group-directories-first -1 --no-user --long";

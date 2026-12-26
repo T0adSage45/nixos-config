@@ -1,103 +1,116 @@
-{ pkgs, host, ... }:
+{ host, config, ... }:
 {
-  home.packages = [ pkgs.hyprlock ];
-  xdg.configFile."hypr/hyprlock.conf".text = ''
-    # BACKGROUND
-    background {
-      monitor =
-      path = ${../../../Wallpapers/bridge.jpg}
-      blur_passes = 2
-      contrast = 0.8916
-      brightness = 0.8172
-      vibrancy = 0.1696
-      vibrancy_darkness = 0.0
-    }
+  programs.hyprlock = {
+    enable = true;
 
-    # GENERAL
-    general {
-      hide_cursor = true
-      no_fade_in = false
-      grace = 0
-      disable_loading_bar = false
-      ignore_empty_input = true
-      fractional_scaling = 0
-    }
+    settings = {
+      source = "${config.xdg.cacheHome}/wallust/hyprlock-colors.conf";
 
-    # Time
-    label {
-      monitor =
-      text = cmd[update:1000] echo "$(date +"%k:%M")"
-      color = rgba(235, 219, 178, .9)
-      font_size = 115
-      font_family = Maple Mono Bold
-      shadow_passes = 3
-      position = 0, ${if (host == "laptop") then "-25" else "-150"}
-      halign = center
-      valign = top
-    }
+      general = {
+        hide_cursor = true;
+        ignore_empty_input = true;
+        fractional_scaling = 0;
+      };
 
-    # Day
-    label {
-      monitor =
-      text = cmd[update:1000] echo "- $(date +"%A, %B %d") -"
-      color = rgba(235, 219, 178, .9)
-      font_size = 18
-      font_family = Maple Mono
-      shadow_passes = 3
-      position = 0, ${if (host == "laptop") then "-225" else "-350"}
-      halign = center
-      valign = top
-    }
+      background = [
+        {
+          path = "${../../../assets/kyomi.png}";
 
+          color = "$wallust_bg";
+          blur_passes = 2;
+          vibrancy_darkness = 0.0;
+        }
+      ];
 
-    # USER-BOX
-    shape {
-      monitor =
-      size = 300, 50
-      color = rgba(102, 92, 84, .33)
-      rounding = 10
-      border_size = 0
-      border_color = rgba(255, 255, 255, 0)
-      rotate = 0
+      shape = [
+        # User box
+        {
+          size = "300, 50";
 
-      position = 0, ${if (host == "laptop") then "120" else "270"}
-      halign = center
-      valign = bottom
-    }
+          rounding = 0;
+          border_size = 2;
+          color = "$wallust_surface";
+          border_color = "$wallust_border";
 
-    # USER
-    label {
-      monitor =
-      text =   $USER
-      color = rgba(235, 219, 178, 1)
-      font_size = 15
-      font_family = Maple Mono Bold
-      position = 0, ${if (host == "laptop") then "131" else "281"}
-      halign = center
-      valign = bottom
-    }
+          position = "0, ${if host == "laptop" then "120" else "270"}";
+          halign = "center";
+          valign = "bottom";
+        }
+      ];
 
-    # INPUT FIELD
-    input-field {
-      monitor =
-      size = 300, 50
-      outline_thickness = 1
-      rounding = 10
-      dots_size = 0.25 # Scale of input-field height, 0.2 - 0.8
-      dots_spacing = 0.4 # Scale of dots' absolute size, 0.0 - 1.0
-      dots_center = true
-      outer_color = rgba(102, 92, 84, .33)
-      inner_color = rgba(102, 92, 84, .33)
-      color = rgba(235, 219, 178, .9)
-      font_color = rgba(235, 219, 178, .9)
-      font_size = 14
-      font_family = Maple Mono Bold
-      fade_on_empty = false
-      placeholder_text = <i><span foreground="##fbf1c7">Enter Password</span></i>
-      hide_input = false
-      position = 0, ${if (host == "laptop") then "50" else "200"}
-      halign = center
-      valign = bottom
-    }
-  '';
+      label = [
+        # Time
+        {
+          text = ''cmd[update:1000] echo "$(date +'%k:%M')"'';
+
+          font_size = 115;
+          font_family = "Maple Mono Bold";
+
+          shadow_passes = 3;
+          color = "$wallust_fg";
+
+          position = "0, ${if host == "laptop" then "-25" else "-150"}";
+          halign = "center";
+          valign = "top";
+        }
+        # Date
+        {
+          text = ''cmd[update:1000] echo "- $(date +'%A, %B %d') -" '';
+
+          font_size = 18;
+          font_family = "Maple Mono";
+
+          shadow_passes = 3;
+          color = "$wallust_fg";
+
+          position = "0, ${if host == "laptop" then "-225" else "-350"}";
+          halign = "center";
+          valign = "top";
+        }
+        # Username
+        {
+          text = "  $USER";
+
+          font_size = 15;
+          font_family = "Maple Mono Bold";
+
+          color = "$wallust_fg_solid";
+
+          position = "0, ${if host == "laptop" then "134" else "284"}";
+          halign = "center";
+          valign = "bottom";
+        }
+      ];
+
+      input-field = [
+        {
+          size = "300, 50";
+          rounding = 0;
+          outline_thickness = 2;
+
+          dots_spacing = 0.4;
+
+          font_color = "$wallust_fg";
+          font_family = "Maple Mono Bold";
+
+          outer_color = "$wallust_border";
+          inner_color = "$wallust_surface";
+          check_color = "$wallust_green";
+          fail_color = "$wallust_red";
+          capslock_color = "$wallust_accent";
+          bothlock_color = "$wallust_accent";
+
+          hide_input = false;
+          fade_on_empty = false;
+          placeholder_text = "<i>Enter Password</i>";
+
+          position = "0, ${if host == "laptop" then "50" else "200"}";
+          halign = "center";
+          valign = "bottom";
+        }
+      ];
+
+      animation = [ "inputFieldColors, 0" ];
+    };
+  };
 }

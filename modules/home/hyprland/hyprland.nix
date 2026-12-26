@@ -1,9 +1,9 @@
 { inputs, pkgs, ... }:
 {
   home.packages = with pkgs; [
-    swww
-    inputs.hypr-contrib.packages.${pkgs.system}.grimblast
-    inputs.hyprmag.packages.${pkgs.system}.hyprmag
+    awww
+    grimblast
+    hyprpicker
     grim
     slurp
     wl-clip-persist
@@ -12,12 +12,17 @@
     glib
     wayland
     direnv
+    tesseract
   ];
   systemd.user.targets.hyprland-session.Unit.Wants = [
     "xdg-desktop-autostart.target"
   ];
   wayland.windowManager.hyprland = {
     enable = true;
+    configType = "hyprlang";
+    package = null;
+    portalPackage = null;
+
     xwayland = {
       enable = true;
       #  hidpi = true;

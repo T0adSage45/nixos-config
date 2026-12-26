@@ -2,14 +2,17 @@
 with lib;
 let
   defaultApps = {
-    browser = [ "brave" ];
-    text = [ "neovim" ];
+    browser = [
+      "zen-beta"
+      "brave"
+    ];
+    text = [ "nvim" ];
     image = [ "imv-dir.desktop" ];
     audio = [ "mpv.desktop" ];
     video = [ "mpv.desktop" ];
     directory = [ "nemo.desktop" ];
     pdf = [ "org.gnome.Evince.desktop" ];
-    terminal = [ "alacritty.desktop" ];
+    terminal = [ "kitty" ];
     archive = [ "org.gnome.FileRoller.desktop" ];
   };
 
@@ -66,7 +69,11 @@ let
   associations =
     with lists;
     listToAttrs (
-      flatten (mapAttrsToList (key: map (type: attrsets.nameValuePair type defaultApps."${key}")) mimeMap)
+      flatten (
+        mapAttrsToList (
+          key: map (type: attrsets.nameValuePair type defaultApps."${key}")
+        ) mimeMap
+      )
     );
 in
 {

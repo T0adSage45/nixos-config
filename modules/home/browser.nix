@@ -1,7 +1,16 @@
+{ inputs, pkgs, ... }:
 {
-  pkgs,
-  ...
-}:
-{
-  home.packages = (with pkgs; [ brave ]);
+
+  programs.chromium = {
+    enable = true;
+    package = pkgs.brave;
+    extensions = [
+      { id = "dbepggeogbaibhgnhhndojpepiihcmeb"; } # VimiumC
+      { id = "gppongmhjkpfnbhagpmjfkannfbllamg"; } # Wappalyzer
+    ];
+    commandLineArgs = [ "--disable-features=WebRtcAllowInputVolumeAdjustment" ];
+  };
+  home.packages = (
+    with pkgs; [ inputs.zen-browser.packages."${pkgs.system}".default ]
+  );
 }

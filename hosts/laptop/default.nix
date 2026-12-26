@@ -1,6 +1,7 @@
 {
   pkgs,
   config,
+  lib,
   ...
 }:
 {
@@ -12,7 +13,6 @@
   environment.systemPackages = with pkgs; [
     acpi
     brightnessctl
-    btop
     powertop
     cpupower-gui
   ];
@@ -51,18 +51,16 @@
       # PCIE_ASPM_ON_AC = "default";
       # PCIE_ASPM_ON_BAT = "powersupersave";
     };
+
   };
 
   powerManagement.cpuFreqGovernor = "performance";
 
   boot = {
     kernelModules = [ "acpi_call" ];
-    extraModulePackages =
-      with config.boot.kernelPackages;
-      [
-        acpi_call
-        cpupower
-      ]
-      ++ [ pkgs.cpupower-gui ];
+    extraModulePackages = with config.boot.kernelPackages; [
+      acpi_call
+      cpupower
+    ];
   };
 }

@@ -1,0 +1,11 @@
+* {
+    bg-col: {{ background }};
+    bg-col-light: {{ color0 }};
+    border-col: {{ color3 }};
+    selected-col: {{ background | lighten(0.12) }};
+    green: {{ color2 }};
+    fg-col: {{ foreground }};
+    fg-col2: {{ foreground }};
+    grey: {{ color8 }};
+    highlight: @green;
+}

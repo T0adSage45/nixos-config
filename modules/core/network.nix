@@ -2,12 +2,11 @@
 {
   networking = {
     hostName = "myoboku";
-    networkmanager.enable = true;
-    nameservers = [
-      "8.8.8.8"
-      "8.8.4.4"
-      "1.1.1.1"
-    ];
+    networkmanager = {
+      enable = true;
+      # wifi.powersave = false;
+      dns = "default";
+    };
     firewall = {
       enable = true;
       allowedTCPPorts = [
@@ -18,7 +17,7 @@
         # 59011
       ];
       allowedUDPPorts = [
-        #59010
+        # 59010
         # 59011
       ];
     };

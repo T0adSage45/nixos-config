@@ -15,9 +15,10 @@
       imports = [ ./../home ];
       home.username = "${user}";
       home.homeDirectory = "/home/${user}";
-      home.stateVersion = "24.05";
+      home.stateVersion = "26.05";
       programs.home-manager.enable = true;
     };
+    backupFileExtension = "hm-backup";
   };
 
   users.users.${user} = {
@@ -26,8 +27,10 @@
     extraGroups = [
       "networkmanager"
       "wheel"
-      "video"
-      "audio"
+      # "video"
+      # "audio"
+      # "libvirtd"
+      # "docker"
     ];
     hashedPassword = "$6$jGBOuIc6wbQmjBgM$jlYWQu6EOSeWGgLBhuopGPUXXD1qlzOfed5r4RUuz8peS3x1V1gr8K84ypIaFtT4wqY6mFJNIxE0G/HxbDyup/";
     shell = pkgs.zsh;

@@ -1,77 +1,59 @@
-{ config, ... }:
-let
-  custom = {
-    font = "Maple Mono";
-    font_size = "10px";
-    font_weight = "bold";
-    text_color = "#${config.colorScheme.palette.base05}";
-    background_0 = "#${config.colorScheme.palette.base00}";
-    background_1 = "#${config.colorScheme.palette.base01}";
-    border_color = "#${config.colorScheme.palette.base0A}";
-    red = "#${config.colorScheme.palette.base08}";
-    green = "#${config.colorScheme.palette.base0B}";
-    yellow = "#${config.colorScheme.palette.base0A}";
-    blue = "#${config.colorScheme.palette.base0D}";
-    magenta = "#${config.colorScheme.palette.base0E}";
-    cyan = "#${config.colorScheme.palette.base0C}";
-    orange_bright = "#${config.colorScheme.palette.base0F}";
-    indicator_height = "2px";
-    opacity = "5.3";
-  };
-in
+{ ... }:
 {
-  programs.waybar.style = with custom; ''
+  programs.waybar.style = ''
+    @import url("colors.css");
+
     * {
       border: none;
       border-radius: 4px;
       padding: 0;
       margin: 0;
-      font-family: ${font};
-      font-weight: ${font_weight};
-      opacity: ${opacity};
-      font-size: ${font_size};
+      font-family: "Maple Mono";
+      font-weight: bold;
+      opacity: 5.3;
+      font-size: 9px;
     }
 
     window#waybar {
-      background: ${background_1};
-      border: 1px solid ${border_color};
+      background: @bg-alt;
+      border: 1px solid @border;
     }
 
     tooltip {
-      border: 1px solid ${border_color};
+      border: 1px solid @border;
     }
     tooltip label {
       margin: 2px;
-      color: ${text_color};
+      color: @fg;
     }
 
     #workspaces {
       padding-left: 1px;
     }
     #workspaces button {
-      color: ${yellow};
+      color: @yellow;
       padding-left: 1px;
       padding-right: 1px;
       margin-right: 1px;
     }
     #workspaces button.empty {
-      color: ${text_color};
+      color: @fg;
     }
     #workspaces button.active {
-      color: ${orange_bright};
+      color: @orange;
     }
 
     #clock {
-      color: ${text_color};
+      color: @fg;
     }
 
     #tray {
       margin-left: 5px;
-      color: ${text_color};
+      color: @fg;
     }
     #tray menu {
-      background: ${background_1};
-      border: 1px solid ${border_color};
+      background: @bg-alt;
+      border: 1px solid @border;
       padding: 3px;
     }
     #tray menuitem {
@@ -82,22 +64,45 @@ in
       padding-left: 3px;
       padding-right: 3px;
       margin-right: 3px;
-      color: ${text_color};
+      color: @fg;
     }
 
     #pulseaudio, #language {
       margin-left: 3px;
     }
 
+    #cpu {
+      color: @green;
+    }
+    #memory {
+      color: @cyan;
+    }
+    #disk {
+      color: @orange;
+    }
+    #network {
+      color: @magenta;
+    }
+    #pulseaudio {
+      color: @blue;
+    }
+    #battery {
+      color: @yellow;
+    }
+    #language {
+      color: @yellow;
+    }
+
     #custom-notification {
       margin-left: 3px;
       padding-right: 2px;
       margin-right: 3px;
+      color: @red;
     }
 
     #custom-launcher {
-      font-size: 10px;
-      color: ${text_color};
+      font-size: 9px;
+      color: @fg;
       font-weight: bold;
       margin-left: 3px;
       padding-right: 3px;

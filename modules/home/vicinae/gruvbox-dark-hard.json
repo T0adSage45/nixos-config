@@ -1,0 +1,19 @@
+{
+    "version": "1.0.0",
+    "appearance": "dark",
+    "icon": "",
+    "name": "Gruvbox Dark Hard",
+    "description": "Custom Gruvbox-Dark-Hard theme",
+    "palette": {
+        "background": "#1d2021",
+        "foreground": "#ebdbb2",
+        "blue": "#83a598",
+        "green": "#b8bb26",
+        "magenta": "#d3869b",
+        "orange": "#fe8019",
+        "purple": "#d3869b",
+        "red": "#fb4934",
+        "yellow": "#fabd2f",
+        "cyan": "#8ec07c"
+    }
+}

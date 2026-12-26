@@ -4,13 +4,13 @@
     enable = true;
     config = {
       pager = "less -FR";
-      theme = "gruvbox-dark";
+      theme = "ansi";
     };
-    extraPackages = with pkgs.bat-extras; [
-      batman
-      batpipe
-      batgrep
-      batdiff
-    ];
+    # extraPackages = with pkgs.bat-extras; [
+    #   batman
+    #   batpipe
+    #   batgrep
+    #   # batdiff
+    # ];
   };
 }
