@@ -1,11 +1,17 @@
-{ pkgs, ... }:
+{ pkgs, lib, ... }:
 {
-  home.packages = (with pkgs; [ nemo ]);
+  home.packages = (
+    with pkgs;
+    [
+      nemo-with-extensions
+      nemo-fileroller
+    ]
+  );
 
   dconf.settings = {
     "org/nemo/preferences" = {
       always-use-browser = true;
-      # click-double-parent-folder = true;
+      click-double-parent-folder = true;
       close-device-view-on-device-eject = true;
       date-font-choice = "auto-mono";
       date-format = "iso";
@@ -19,7 +25,7 @@
       show-open-in-terminal-toolbar = false;
       show-search-icon-toolbar = false;
       show-show-thumbnails-toolbar = false;
-      thumbnail-limit = 10485760;
+      thumbnail-limit = lib.gvariant.mkUint64 (100 * 1024 * 1024);
     };
     "org/nemo/preferences/menu-config" = {
       background-menu-open-as-root = false;

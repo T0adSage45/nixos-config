@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ pkgs, config, ... }:
 {
   home.packages = with pkgs; [ swayosd ];
 
@@ -6,7 +6,10 @@
     settings = {
       exec-once = [ "swayosd-server" ];
 
-      bind = [ ",XF86AudioMute, exec, swayosd-client --output-volume mute-toggle" ];
+      bind = [
+        ",XF86AudioMute, exec, swayosd-client --output-volume mute-toggle"
+        ",XF86AudioMicMute,exec,toggle-mic"
+      ];
       # binds active in lockscreen
       bindl = [
         ",XF86MonBrightnessUp, exec, swayosd-client --brightness raise 5%+"
@@ -29,12 +32,18 @@
     };
   };
 
+  xdg.configFile."swayosd/config.toml".text = ''
+    [server]
+    max_volume = 100
+    show_percentage = true
+  '';
+
   xdg.configFile."swayosd/style.css".text = ''
     window {
         padding: 0px 6px;
         border-radius: 25px;
         border: 2px;
-        background: alpha(#282828, 0.99);
+        background: alpha(#${config.colorScheme.palette.base00}, 0.99);
     }
 
     #container {
@@ -42,7 +51,7 @@
     }
 
     image, label {
-        color: #FBF1C7;
+        color: #${config.colorScheme.palette.base05};
     }
 
     progressbar:disabled,
@@ -60,13 +69,13 @@
         min-height: inherit;
         border-radius: inherit;
         border: none;
-        background: alpha(#DDDDDD, 0.2);
+        background: alpha(#${config.colorScheme.palette.base03}, 0.2);
     }
     progress {
         min-height: inherit;
         border-radius: inherit;
         border: none;
-        background: #FBF1C7;
+        background: #${config.colorScheme.palette.base0A};
     }
   '';
 }

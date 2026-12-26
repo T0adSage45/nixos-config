@@ -1,6 +1,11 @@
 { ... }:
 {
-  security.rtkit.enable = true;
-  security.sudo.enable = true;
-  # security.pam.services.hyprlock = { };
+  security = {
+    rtkit.enable = true;
+    sudo.enable = true;
+    # pam.services = {
+    #   hyprlock = { };
+    #   swaylock = { };
+    # };
+  };
 }

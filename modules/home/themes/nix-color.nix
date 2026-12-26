@@ -1,8 +1,6 @@
 { inputs, ... }:
 {
-  imports = [
-    inputs.nix-colors.homeManagerModules.default
-  ];
+  imports = [ inputs.nix-colors.homeManagerModules.default ];
 
   # colorScheme = inputs.nix-colors.colorSchemes.catppuccin-macchiato;
   # colorScheme = inputs.nix-colors.colorSchemes.woodland; ---

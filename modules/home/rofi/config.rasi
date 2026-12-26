@@ -4,8 +4,8 @@ configuration{
       cycle: false;
       font: "Maple Mono Bold 14";
       show-icons: true;
-      icon-theme: "Papirus-dark";
-      terminal: "ghostty";
+      icon-theme: "Papirus-Dark";
+      terminal: "kitty";
       drun-display-format: "{icon} {name}";
       location: 0;
       disable-history: true;

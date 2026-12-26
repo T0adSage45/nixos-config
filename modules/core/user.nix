@@ -12,15 +12,13 @@
     useGlobalPkgs = true;
     extraSpecialArgs = { inherit inputs user host; };
     users.${user} = {
-      imports = [
-        inputs.spicetify-nix.homeManagerModules.spicetify
-        ./../home
-      ];
+      imports = [ ./../home ];
       home.username = "${user}";
       home.homeDirectory = "/home/${user}";
-      home.stateVersion = "24.11";
+      home.stateVersion = "26.05";
       programs.home-manager.enable = true;
     };
+    backupFileExtension = "hm-backup";
   };
 
   users.users.${user} = {
@@ -29,8 +27,8 @@
     extraGroups = [
       "networkmanager"
       "wheel"
-      "video"
-      "audio"
+      # "video"
+      # "audio"
       # "libvirtd"
       # "docker"
     ];

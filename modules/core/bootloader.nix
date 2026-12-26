@@ -1,24 +1,30 @@
 { pkgs, ... }:
 {
+  # boot.binfmt.emulatedSystems = [ "aarch64-linux" ];
   boot = {
-    # binfmt.emulatedSystems = [ "aarch64-linux" ];
     loader = {
+
       grub = {
         enable = true;
         efiSupport = true;
         device = "nodev";
       };
+
       systemd-boot = {
         enable = false;
         configurationLimit = 5;
       };
+
       efi = {
         canTouchEfiVariables = true;
         efiSysMountPoint = "/boot";
       };
+
       timeout = 5;
     };
+
     kernelPackages = pkgs.linuxPackages_latest;
+    # kernelModules = [ "hid-nintendo" ];
     supportedFilesystems = [ "ntfs" ];
 
     plymouth = {

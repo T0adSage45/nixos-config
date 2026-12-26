@@ -1,10 +1,17 @@
-{ pkgs
-, lib
-, ...
+{
+  pkgs,
+  lib,
+  config,
+  ...
 }:
 {
+  # Zsh only reads ~/.zshenv by default. ZDOTDIR is exported system-wide
+  # (see modules/core/program.nix), so disable Home Manager's ~/.zshenv stub.
+  home.file.".zshenv".enable = lib.mkForce false;
+
   programs.zsh = {
     enable = true;
+    dotDir = "${config.xdg.configHome}/zsh";
     # enableCompletion = true;
     autosuggestion.enable = true;
     syntaxHighlighting.enable = true;
@@ -121,7 +128,7 @@
       setopt hist_expire_dups_first
       setopt hist_verify
 
-      source ~/.p10k.zsh
+      source ${config.xdg.configHome}/p10k/.p10k.zsh
 
       # Use fd (https://github.com/sharkdp/fd) for listing path candidates.
       # - The first argument to the function ($1) is the base path to start traversal

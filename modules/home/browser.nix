@@ -1,8 +1,4 @@
-{
-  inputs,
-  pkgs,
-  ...
-}:
+{ inputs, pkgs, ... }:
 {
 
   programs.chromium = {
@@ -12,9 +8,9 @@
       { id = "dbepggeogbaibhgnhhndojpepiihcmeb"; } # VimiumC
       { id = "gppongmhjkpfnbhagpmjfkannfbllamg"; } # Wappalyzer
     ];
-    commandLineArgs = [
-      "--disable-features=WebRtcAllowInputVolumeAdjustment"
-    ];
+    commandLineArgs = [ "--disable-features=WebRtcAllowInputVolumeAdjustment" ];
   };
-  home.packages = (with pkgs; [ inputs.zen-browser.packages."${system}".default ]);
+  home.packages = (
+    with pkgs; [ inputs.zen-browser.packages."${pkgs.system}".default ]
+  );
 }

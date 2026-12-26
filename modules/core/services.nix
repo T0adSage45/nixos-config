@@ -1,7 +1,6 @@
 { pkgs, user, ... }:
 {
   services = {
-
     udisks2.enable = true;
     gvfs.enable = true;
 
@@ -19,6 +18,7 @@
     };
 
     fstrim.enable = true;
+    fwupd.enable = true;
 
     logind.settings.Login = {
       HandleLidSwitch = "suspend";
@@ -45,7 +45,7 @@
         layout = "us";
         variant = "";
       };
-      videoDrivers = [ "nvidia" ];
+      # videoDrivers = [ "nvidia" ];
       excludePackages = with pkgs; [ xterm ];
     };
 
@@ -59,5 +59,5 @@
       touchpad.naturalScrolling = false;
     };
   };
-
+  systemd.settings.Manager.DefaultTimeoutStopSec = "10s";
 }

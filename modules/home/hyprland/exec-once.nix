@@ -10,14 +10,14 @@
       # "wl-clip-persist --clipboard both &"
       # "wl-paste --watch cliphist store &"
       "swaync &"
-      "vicinae server &"
+      # "vicinae server &"
       "udiskie --automount --notify --smart-tray &"
       "hyprctl setcursor bibata 14 &"
       "init-wallpaper &"
 
-      "[workspace 1 silent] brave"
+      # "[workspace 1 silent] brave"
       "[workspace 2 silent] kitty"
-      "[workspace 4 silent] obsidian"
+      # "[workspace 3 silent] obsidian"
     ];
   };
 }

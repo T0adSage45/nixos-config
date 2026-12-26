@@ -48,6 +48,7 @@
 
   home.packages = with pkgs; [
     gh
+    diffnav
     serie
   ];
 
@@ -75,7 +76,8 @@
     gtag = "git tag -ma";
 
     gm = "git merge";
-    gd = "git diff";
+    gd = "git diff | diffnav";
+    # gd = "git diff";
     gch = "git checkout";
     gchb = "git checkout -b";
 

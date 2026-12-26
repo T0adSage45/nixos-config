@@ -21,15 +21,13 @@
       "$mainMod SHIFT, F, fullscreen, 1"
       "$mainMod SHIFT, Space, exec, toggle_float"
       "$mainMod, D, exec, rofi -show drun"
-      "$mainMod SHIFT, D, exec, vicinae vicinae://toggle"
+      # "$mainMod SHIFT, D, exec, vicinae vicinae://toggle"
       "$mainMod, Escape, exec, hyprlock"
-      "ALT, Escape, exec, hyprlock"
+      # "ALT, Escape, exec, hyprlock"
       "$mainMod SHIFT, Escape, exec, power-menu"
       "$mainMod, P, pseudo"
-      "$mainMod, X, togglesplit"
+      "$mainMod, X, layoutmsg,togglesplit"
       "$mainMod, T, exec, toggle_oppacity"
-      "$mainMod, E, exec, lf"
-      "ALT, E, exec, hyprctl dispatch exec '[float; size 1111 700] lf'"
       "$mainMod SHIFT, E, exec, nemo"
       "$mainMod, C, exec, hyprpicker -a"
       "$mainMod, W, exec, wallpaper-picker"
@@ -38,6 +36,8 @@
       "$mainMod, N, exec, swaync-client -t -sw"
       "CTRL SHIFT, Escape, exec, hyprctl dispatch exec '[workspace 9] missioncenter'"
       "$mainMod, equal, exec, woomer"
+
+      "$mainMod, XF86Display, exec, toggle-display"
 
       # screenshot
       ", Print, exec, screenshot --copy"
@@ -120,8 +120,7 @@
       "$mainMod SUPER, k, moveactive, 0 -20"
       "$mainMod SUPER, l, moveactive, 20 0"
 
-      # media
-      ", XF86AudioMute, exec, pamixer -t"
+      # media (volume/brightness OSD handled by swayosd.nix)
       ", XF86AudioPlay, exec, playerctl play-pause"
       ", XF86AudioNext, exec, playerctl next"
       ", XF86AudioPrev, exec, playerctl previous"
@@ -132,14 +131,7 @@
       "$mainMod, mouse_up, workspace, e+1"
 
       # vicinae clipboard
-      "$mainMod, V, exec, vicinae vicinae://extensions/vicinae/clipboard/history"
-    ];
-
-    bindl = [
-      ", XF86MonBrightnessUp, exec, brightnessctl set 5%+"
-      ", XF86MonBrightnessDown, exec, brightnessctl set 5%-"
-      "$mainMod, XF86MonBrightnessUp, exec, brightnessctl set 100%+"
-      "$mainMod, XF86MonBrightnessDown, exec, brightnessctl set 100%-"
+      # "$mainMod, V, exec, vicinae vicinae://extensions/vicinae/clipboard/history"
     ];
 
     bindm = [

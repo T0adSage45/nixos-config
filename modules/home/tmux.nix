@@ -3,18 +3,16 @@
   programs.tmux = {
     enable = true;
     shell = "${pkgs.zsh}/bin/zsh";
-    plugins = with pkgs; [
-      tmuxPlugins.gruvbox
-      tmuxPlugins.vim-tmux-navigator
-    ];
+    plugins = with pkgs; [ tmuxPlugins.vim-tmux-navigator ];
     extraConfig = ''
+      source-file ${config.xdg.cacheHome}/wallust/tmux.conf
+
       set -g default-terminal "tmux-256color"
       set -s escape-time 0
 
       unbind C-b
       set-option -g prefix C-a
       bind-key C-a send-prefix
-      set -g status-style 'bg=#${config.colorScheme.palette.base00}'
       set -g base-index 1
 
       setw -g mode-keys vi

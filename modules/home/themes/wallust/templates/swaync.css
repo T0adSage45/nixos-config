@@ -1,0 +1,10 @@
+@define-color bg-primary {{ background }};
+@define-color bg-secondary {{ color0 }};
+@define-color bg-button {{ color8 }};
+@define-color bg-button-hover {{ color7 }};
+@define-color text-primary {{ foreground }};
+@define-color text-disabled {{ color8 }};
+@define-color border-color {{ color3 }};
+@define-color priority-low {{ foreground }};
+@define-color priority-normal {{ color4 }};
+@define-color priority-critical {{ color1 }};

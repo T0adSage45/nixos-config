@@ -4,13 +4,13 @@
     enable = true;
     clean = {
       enable = true;
-      extraArgs = "--keep-since 1d --keep 1";
+      extraArgs = "--keep-since 8d --keep 3";
     };
     flake = "/home/${user}/nixos-config";
   };
 
-  environment.systemPackages = with pkgs; [
-    nix-output-monitor
-    nvd
-  ];
+  # environment.systemPackages = with pkgs; [
+  #   nix-output-monitor
+  #   nvd
+  # ];
 }

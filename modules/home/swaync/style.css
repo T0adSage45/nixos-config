@@ -1,16 +1,4 @@
-:root {
-    --bg-primary: #1d2021;
-    --bg-secondary: #282828;
-    --bg-button: #4E4E4E;
-    --bg-button-hover: #5E5E5E;
-    --text-primary: #EBDBB2;
-    --text-disabled: #5C554A;
-    --border-color: #928374;
-    --priority-low: #EBDBB2;
-    --priority-normal: #83A598;
-    --priority-critical: #FB4934;
-    --transition-standard: 0.15s ease-in-out;
-}
+@import url("colors.css");
 
 /* Base styles */
 * {
@@ -41,13 +29,13 @@ scrollbar slider {
     border-radius: 0px;
     border: none;
     box-shadow: none;
-    transition: background var(--transition-standard);
+    transition: background 0.15s ease-in-out;
 }
 
 /* Close button */
 .close-button {
-    background: var(--bg-button);
-    color: var(--text-primary);
+    background: @bg-button;
+    color: @text-primary;
     text-shadow: none;
     padding: 0;
     border-radius: 50%;
@@ -58,7 +46,7 @@ scrollbar slider {
 }
 
 .close-button:hover {
-    background: var(--bg-button-hover);
+    background: @bg-button-hover;
 }
 
 /* Notification rows */
@@ -68,7 +56,7 @@ scrollbar slider {
 
 .notification-row:focus,
 .notification-group:focus {
-    background: var(--bg-primary);
+    background: @bg-primary;
 }
 
 .notification-row .notification-background {
@@ -78,23 +66,23 @@ scrollbar slider {
 /* Base notification styles */
 .notification-row .notification-background .notification {
     border-radius: 0px;
-    border: 1px solid var(--border-color);
-    transition: background var(--transition-standard);
-    background: var(--bg-primary);
+    border: 1px solid @border-color;
+    transition: background 0.15s ease-in-out;
+    background: @bg-primary;
     padding: 2px 4px;
 }
 
 /* Priority-based notification styles */
 .notification-row .notification-background .notification.low {
-    border-left: 3px solid var(--priority-low);
+    border-left: 3px solid @priority-low;
 }
 
 .notification-row .notification-background .notification.normal {
-    border-left: 3px solid var(--priority-normal);
+    border-left: 3px solid @priority-normal;
 }
 
 .notification-row .notification-background .notification.critical {
-    border-left: 3px solid var(--priority-critical);
+    border-left: 3px solid @priority-critical;
 }
 
 /* Notification default action */
@@ -104,14 +92,14 @@ scrollbar slider {
     box-shadow: none;
     background: transparent;
     border: none;
-    color: var(--text-primary);
-    transition: background var(--transition-standard);
+    color: @text-primary;
+    transition: background 0.15s ease-in-out;
     border-radius: 0px;
 }
 
 .notification-default-action:hover {
     -gtk-icon-filter: none;
-    background: var(--bg-primary);
+    background: @bg-primary;
 }
 
 .notification-default-action:not(:only-child) {
@@ -150,7 +138,7 @@ scrollbar slider {
 .notification-content .text-box .body {
     font-size: 9px;
     background: transparent;
-    color: var(--text-primary);
+    color: @text-primary;
     text-shadow: none;
 }
 
@@ -174,7 +162,7 @@ scrollbar slider {
 
 .notification-content .body-image {
     margin-top: 4px;
-    background-color: white;
+    background-color: @bg-secondary;
     -gtk-icon-filter: none;
 }
 
@@ -184,30 +172,30 @@ scrollbar slider {
 }
 
 .notification-content .inline-reply .inline-reply-entry {
-    background: var(--bg-secondary);
-    color: var(--text-primary);
-    caret-color: var(--text-primary);
-    border: 1px solid var(--border-color);
+    background: @bg-secondary;
+    color: @text-primary;
+    caret-color: @text-primary;
+    border: 1px solid @border-color;
     border-radius: 0px;
 }
 
 .notification-content .inline-reply .inline-reply-button {
     margin-left: 4px;
-    background: rgb(48, 48, 48);
-    border: 1px solid var(--border-color);
+    background: @bg-secondary;
+    border: 1px solid @border-color;
     border-radius: 0px;
-    color: var(--text-primary);
+    color: @text-primary;
 }
 
 .notification-content .inline-reply .inline-reply-button:disabled {
     background: initial;
-    color: rgb(150, 150, 150);
-    border: 1px solid var(--border-color);
+    color: @text-disabled;
+    border: 1px solid @border-color;
     border-color: transparent;
 }
 
 .notification-content .inline-reply .inline-reply-button:hover {
-    background: var(--bg-primary);
+    background: @bg-primary;
 }
 
 /* Alternative actions */
@@ -242,7 +230,7 @@ scrollbar slider {
 .notification-group .notification-group-buttons,
 .notification-group .notification-group-headers {
     margin: 0 16px;
-    color: var(--text-primary);
+    color: @text-primary;
 }
 
 .notification-group .notification-group-headers {
@@ -250,8 +238,8 @@ scrollbar slider {
 }
 
 .notification-group .notification-group-headers .notification-group-icon {
-    color: var(--text-primary);
-    -gtk-icon-size: calc(20px / 3px);
+    color: @text-primary;
+    -gtk-icon-size: calc(20px / 3);
     font-size: 9px;
     font-weight: 700;
     margin: 5px 5px 5px 0px;
@@ -260,7 +248,7 @@ scrollbar slider {
 .notification-group .notification-group-headers .notification-group-header {
     font-size: 9px;
     font-weight: 700;
-    color: var(--text-primary);
+    color: @text-primary;
 }
 
 .notification-group .notification-group-buttons {
@@ -272,7 +260,7 @@ scrollbar slider {
 }
 
 .notification-group.collapsed .notification-row .notification {
-    background-color: var(--bg-primary);
+    background-color: @bg-primary;
 }
 
 .notification-group.collapsed .notification-row:not(:last-child) .notification-action,
@@ -281,15 +269,15 @@ scrollbar slider {
 }
 
 .notification-group.collapsed:hover .notification-row:not(:only-child) .notification {
-    background-color: var(--bg-primary);
+    background-color: @bg-primary;
 }
 
 /* Control center */
 .control-center {
-    background: var(--bg-primary);
-    color: var(--text-primary);
+    background: @bg-primary;
+    color: @text-primary;
     border-radius: 0px;
-    border: 2px solid var(--border-color);
+    border: 2px solid @border-color;
     box-shadow: 0 4px 16px rgba(0, 0, 0, 0.5);
 }
 
@@ -303,12 +291,12 @@ scrollbar slider {
 
 .control-center .control-center-list .notification .notification-default-action,
 .control-center .control-center-list .notification .notification-action {
-    transition: opacity 400ms ease-in-out, background var(--transition-standard);
+    transition: opacity 400ms ease-in-out, background 0.15s ease-in-out;
 }
 
 .control-center .control-center-list .notification .notification-default-action:hover,
 .control-center .control-center-list .notification .notification-action:hover {
-    background-color: var(--bg-primary);
+    background-color: @bg-primary;
 }
 
 /* Floating notifications */
@@ -331,10 +319,10 @@ scrollbar slider {
 .widget-title>button {
     margin: 8px;
     font-size: 9px;
-    background: var(--bg-primary);
-    border: 2px solid var(--text-disabled);
+    background: @bg-primary;
+    border: 2px solid @text-disabled;
     padding: 3px 10px;
-    color: var(--text-primary);
+    color: @text-primary;
     font-weight: 700;
 }
 
@@ -352,7 +340,7 @@ scrollbar slider {
 
 .widget-dnd label,
 .widget-label>label {
-    color: var(--text-primary);
+    color: @text-primary;
     font-size: 9px;
 }
 
@@ -383,7 +371,7 @@ scrollbar slider {
     margin: 10px 10px;
     border-radius: 0px;
     box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.75);
-    border: 1px solid var(--border-color);
+    border: 1px solid @border-color;
 }
 
 .widget-mpris .widget-mpris-player .mpris-background {
@@ -396,7 +384,7 @@ scrollbar slider {
 }
 
 .widget-mpris .widget-mpris-player .mpris-overlay button:hover {
-    background: var(--bg-primary);
+    background: @bg-primary;
 }
 
 .widget-mpris .widget-mpris-player .mpris-overlay .widget-mpris-album-art {
@@ -416,7 +404,7 @@ scrollbar slider {
 
 .widget-mpris .widget-mpris-player .mpris-overlay>box>button {
     margin: 2px;
-    color: var(--text-primary);
+    color: @text-primary;
 }
 
 .widget-mpris .widget-mpris-player .mpris-overlay>box>button:hover {
@@ -424,11 +412,11 @@ scrollbar slider {
 }
 
 .widget-mpris>box>button {
-    color: var(--text-primary);
+    color: @text-primary;
 }
 
 .widget-mpris>box>button:disabled {
-    color: var(--text-disabled);
+    color: @text-disabled;
 }
 
 /* Buttons widget */
@@ -476,7 +464,7 @@ scrollbar slider {
 }
 
 .per-app-volume {
-    background-color: var(--bg-secondary);
+    background-color: @bg-secondary;
     padding: 8px 8px 8px 8px;
     margin: 8px 8px 8px 8px;
     border-radius: 0px;

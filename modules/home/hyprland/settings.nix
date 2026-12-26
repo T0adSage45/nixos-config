@@ -1,6 +1,9 @@
 { config, ... }:
 {
   wayland.windowManager.hyprland.settings = {
+    source = "${config.xdg.cacheHome}/wallust/hyprland.conf";
+    "$mainMod" = "SUPER"; # MOD1
+
     input = {
       kb_layout = "us,jp";
       numlock_by_default = false;
@@ -15,16 +18,13 @@
     };
 
     general = {
-      "$mainMod" = "SUPER"; # MOD1
       layout = "dwindle";
       gaps_in = 0.2;
       gaps_out = 2;
       border_size = 2;
-      "col.active_border" =
-        "rgb(${config.colorScheme.palette.base0A}) rgb(${config.colorScheme.palette.base08}) 45deg";
-      "col.inactive_border" = "rgb(${config.colorScheme.palette.base01})";
+      "col.active_border" = "$wallust_active_border";
+      "col.inactive_border" = "$wallust_inactive_border";
       #border_part_of_window = true;
-      no_border_on_floating = false;
     };
 
     misc = {
@@ -34,7 +34,7 @@
       animate_manual_resizes = false;
       enable_swallow = true;
       focus_on_activate = true;
-      new_window_takes_over_fullscreen = 2;
+      on_focus_under_fullscreen = 2;
       middle_click_paste = false;
     };
 
@@ -43,7 +43,6 @@
       special_scale_factor = 1.0;
       split_width_multiplier = 1.0;
       use_active_for_splits = true;
-      pseudotile = "yes";
       preserve_split = "yes";
     };
 
@@ -72,11 +71,10 @@
 
       shadow = {
         enabled = false;
-        ignore_window = true;
         offset = "0 2";
         range = 20;
         render_power = 3;
-        color = "rgba(00000055)";
+        color = "$wallust_shadow";
       };
     };
 

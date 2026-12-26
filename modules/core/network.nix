@@ -4,15 +4,9 @@
     hostName = "myoboku";
     networkmanager = {
       enable = true;
-      wifi.powersave = false;
-      dns = "none";
+      # wifi.powersave = false;
+      dns = "default";
     };
-    nameservers = [
-      # "1.0.0.1"
-      "1.1.1.1"
-      "8.8.8.8"
-      "8.8.4.4"
-    ];
     firewall = {
       enable = true;
       allowedTCPPorts = [

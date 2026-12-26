@@ -1,0 +1,12 @@
+@define-color bg {{ background }};
+@define-color bg-alt {{ background | lighten(0.08) }};
+@define-color fg {{ foreground }};
+@define-color muted {{ color8 }};
+@define-color border {{ color3 }};
+@define-color red {{ color1 }};
+@define-color green {{ color2 }};
+@define-color yellow {{ color3 }};
+@define-color blue {{ color4 }};
+@define-color magenta {{ color5 }};
+@define-color cyan {{ color6 }};
+@define-color orange {{ color9 }};

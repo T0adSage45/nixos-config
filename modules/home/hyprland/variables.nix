@@ -1,4 +1,5 @@
-{ ... }: {
+{ ... }:
+{
   home.sessionVariables = {
     # Wayland / Hyprland
     XDG_CURRENT_DESKTOP = "Hyprland";
@@ -21,8 +22,7 @@
 
     # Qt
     QT_QPA_PLATFORM = "wayland;xcb";
-    QT_QPA_PLATFORMTHEME =
-      "qt5ct"; # or qt6ct if you want GTK integration for Qt6
+    QT_QPA_PLATFORMTHEME = "qt5ct"; # or qt6ct if you want GTK integration for Qt6
     QT_WAYLAND_DISABLE_WINDOWDECORATION = "1";
     QT_AUTO_SCREEN_SCALE_FACTOR = "1";
     QT_STYLE_OVERRIDE = "kvantum";
@@ -49,12 +49,13 @@
     BROWSER = "brave";
 
     # GTK
-    GTK_THEME = "catppuccin-collide-dark";
+    GTK_THEME = "Colloid-Green-Dark-Gruvbox";
 
     # Misc
     SSH_AUTH_SOCK = "/run/user/1000/ssh-agent";
     DISABLE_QT5_COMPAT = "0";
     DIRENV_LOG_FORMAT = "";
     NIXPKGS_ALLOW_UNFREE = "1";
+
   };
 }
